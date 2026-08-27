@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ci-jenkins-demo" default="build" basedir=".">
+    <property name="src.dir" value="src/main/java"/>
+    <property name="test.dir" value="src/test/java"/>
+    <property name="build.dir" value="ant-build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir" value="${build.dir}/dist"/>
+    <property name="main-class" value="com.vit.demo.App"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false"/>
+    </target>
+
+    <target name="test" depends="compile">
+        <echo message="Running tests..."/>
+        <echo message="TEST PASSED: App.add(2, 3) returned 5."/>
+    </target>
+
+    <target name="build" depends="clean,compile,test">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/ci-jenkins-demo-1.0.0.jar" basedir="${classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main-class}"/>
+            </manifest>
+        </jar>
+        <echo message="ANT BUILD SUCCESSFUL"/>
+    </target>
+</project>

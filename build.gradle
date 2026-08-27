@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.vit.demo'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.11.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.0'
+}
+
+application {
+    mainClass = 'com.vit.demo.App'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'ci-jenkins-demo-1.0.0.jar'
+}
+
+test {
+    useJUnitPlatform()
+}
